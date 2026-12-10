@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feladatkezelő – Docker Swarm</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 2rem auto; padding: 0 1rem; }
+  form { display: flex; gap: .5rem; }
+  input { flex: 1; padding: .5rem; }
+  button { padding: .5rem .8rem; cursor: pointer; }
+  li { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid #ddd; }
+  .done span { text-decoration: line-through; color: #888; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<h1>Feladatkezelő</h1>
+<form id="f"><input id="t" placeholder="Új feladat…" maxlength="200" required><button>Hozzáadás</button></form>
+<ul id="list"></ul>
+<small id="info"></small>
+<script>
+const list = document.getElementById('list');
+async function load() {
+  const r = await fetch('/api/tasks');
+  const d = await r.json();
+  list.innerHTML = '';
+  d.tasks.forEach(t => {
+    const li = document.createElement('li');
+    if (t.done) li.className = 'done';
+    const s = document.createElement('span');
+    s.textContent = t.title;
+    s.onclick = async () => { await fetch(`/api/tasks/${t.id}/toggle`, {method:'POST'}); load(); };
+    const b = document.createElement('button');
+    b.textContent = 'Törlés';
+    b.onclick = async () => { await fetch(`/api/tasks/${t.id}`, {method:'DELETE'}); load(); };
+    li.append(s, b);
+    list.append(li);
+  });
+  document.getElementById('info').textContent = 'Kiszolgáló replika: ' + d.served_by;
+}
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault();
+  const t = document.getElementById('t');
+  await fetch('/api/tasks', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({title: t.value})});
+  t.value = '';
+  load();
+};
+load();
+</script>
+</body>
+</html>
