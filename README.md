@@ -31,7 +31,7 @@ Docker Engine, GitHub/Docker Hub fiók, `cloudflared` (a nyilvános eléréshez)
 ```bash
 export GHCR_USER=felhasznalonev
 docker login ghcr.io -u $GHCR_USER
-docker build -t ghcr.io/$GHCR_USER/projekt-backend:1.0.0 ./backend
+docker build -t ghcr.io/$GHCR_USER/projekt-backend:1.0.4 ./backend
 docker build -t ghcr.io/$GHCR_USER/projekt-frontend:1.0.0 ./frontend
 docker push ghcr.io/$GHCR_USER/projekt-backend:1.0.0
 docker push ghcr.io/$GHCR_USER/projekt-frontend:1.0.0
@@ -52,7 +52,7 @@ Megnyitás: http://localhost:8080
 ```bash
 cloudflared tunnel --url http://localhost:8080
 ```
-Aktuális URL: `https://<ide-kerül>.trycloudflare.com` (ideiglenes; a bemutató után a tunnelt le kell állítani).
+Aktuális URL: ***
 
 ## Tesztelés
 | Teszt | Parancs / lépés | Várt eredmény |
